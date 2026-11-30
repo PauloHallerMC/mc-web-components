@@ -4412,6 +4412,9 @@ h1, .copy h2 {
   text-shadow: 0 3px 24px rgba(0, 8, 20, 0.5);
 }
 .sub { font: 400 clamp(22px, 2.2vw, 36px)/1.2 var(--mc-titulo); color: #dcebf5; }
+/* Bajada que es una frase (como en el sitio de prueba: \xABControl total en 6 grados de libertad. Con ocho
+   motores\u2026\xBB): p\xE1rrafo m\xE1s chico y angosto, en dos o tres l\xEDneas, para no ocupar media pantalla. */
+.sub.sub-long { max-width: 30em; font: 400 clamp(17px, 1.45vw, 23px)/1.45 var(--mc-cuerpo); }
 .description { margin: 22px 0 0; max-width: 420px; font-size: 15px; line-height: 1.7; color: var(--mc-texto-suave); }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .btn {
@@ -4730,7 +4733,7 @@ h1, .copy h2 {
         `:`
           ${s.eyebrow?`<div class="eyebrow">${t(s.eyebrow)}</div>`:""}
           ${n}
-          ${s.subheading?`<div class="sub">${t(s.subheading)}</div>`:""}
+          ${s.subheading?`<div class="sub${s.subheading.length>48?" sub-long":""}">${t(s.subheading)}</div>`:""}
           ${s.description?`<p class="description">${t(s.description)}</p>`:""}
           ${s.map||""}
           ${s.hint?`<p class="cover-hint">${t(s.hint)}</p>`:""}
