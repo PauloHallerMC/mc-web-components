@@ -15,7 +15,7 @@ se publica aquí una versión nueva, con su etiqueta `vX.Y.Z`.
 | `rov-descent/maullin.glb` | Modelo 3D del Maullín, optimizado para la web (cámara 4K y oclusión en los flotadores) |
 | `rov-descent/patagonia-mk2.glb` | Modelo 3D del Patagonia MK2, optimizado para la web |
 | `rov-descent/fondo-oceano.webp` | Fondo submarino de la hero |
-| `rov-descent/superficie/` | Escena de la portada (atributo `surface-media`): el volcán Osorno sobre el lago, en dos capas de video (`cielo`, `lago`; `-m` para celular) y su imagen fija `.webp` |
+| `rov-descent/superficie/` | Escena de la portada (atributo `surface-media`): el volcán Osorno sobre el lago, en capas: `volcan.webp` (sin nubes, 4K), `nube-1.webp` y `nube-2.webp` (con transparencia) y `lago.mp4` con su imagen `lago.webp` (`-m` para celular) |
 
 ## Direcciones
 
@@ -35,5 +35,5 @@ cargan con el commit en la dirección (`@<commit>` en vez de `@vX.Y.Z`).
 © Marine Connection. Todos los derechos reservados. Los modelos 3D y el código se publican aquí
 solo para que el sitio los cargue; no se otorga licencia de uso.
 
-Los videos de `rov-descent/superficie/` son una edición (estabilizada, con otro color y en bucle) de
-un video de Pexels, con la licencia de Pexels.
+Las capas de `rov-descent/superficie/` son una edición (estabilizada, con otro color, separada en capas
+con Higgsfield y en bucle) de un video de Pexels, con la licencia de Pexels.
