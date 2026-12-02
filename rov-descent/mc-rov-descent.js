@@ -4356,12 +4356,11 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
    fondo. veil: velo azul noche difuminado detr\xE1s de cada lista, sin bordes. glass: vidrio esmerilado
    (desenfoque y tinte oscuro) detr\xE1s de cada dato, con las l\xEDneas de la L encima. */
 .bd-halo .specs > div, .bd-halo .specs-v > div, .bd-halo .specs-h > div { text-shadow: 0 0 1px rgba(2, 10, 20, 1), 0 0 4px rgba(2, 10, 20, .95), 0 1px 12px rgba(2, 10, 20, .9), 0 0 28px rgba(2, 10, 20, .8); }
-/* Halo tambi\xE9n en las etiquetas (MOTORES, EMPUJE\u2026: m\xE1s claras, porque sobre blanco se perd\xEDan), en los
-   separadores \xAB|\xBB y en las l\xEDneas de la L. Los separadores y las l\xEDneas son bordes y no toman la sombra del
-   texto: van algo m\xE1s claros y el bloque lleva un contorno oscuro fino (drop-shadow de 1,5 px). Uno m\xE1s
-   ancho se sumaba al halo del texto y lo dejaba muy intenso (Paulo). */
-.bd-halo .specs dt { opacity: 1; color: #d3e3ee; }
-.bd-halo .specs, .bd-halo .specs-v, .bd-halo .specs-h { filter: drop-shadow(0 0 1.5px rgba(2, 10, 20, .9)); }
+/* Halo con la intensidad de la primera versi\xF3n (Paulo): solo la sombra del texto de arriba, que tambi\xE9n toman
+   las etiquetas (MOTORES, EMPUJE\u2026), sin un contorno extra para todo el bloque (lo dejaba muy intenso). Las
+   etiquetas, sin la transparencia de tx-display, y los separadores \xAB|\xBB y las l\xEDneas de la L, algo m\xE1s claros
+   para que se distingan sobre lo blanco (son bordes: no toman la sombra del texto). */
+.bd-halo .specs dt { opacity: 1; }
 .bd-halo .specs > div:not(:first-child) { border-left-color: rgba(200, 222, 236, .5); }
 .bd-halo .specs-v > div:not(:first-child) { border-top-color: rgba(200, 222, 236, .45); }
 .bd-halo.sp-l .specs-v { border-left-color: rgba(200, 222, 236, .6); }
