@@ -4356,6 +4356,10 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
    fondo. veil: velo azul noche difuminado detr\xE1s de cada lista, sin bordes. glass: vidrio esmerilado
    (desenfoque y tinte oscuro) detr\xE1s de cada dato, con las l\xEDneas de la L encima. */
 .bd-halo .specs > div, .bd-halo .specs-v > div, .bd-halo .specs-h > div { text-shadow: 0 0 1px rgba(2, 10, 20, 1), 0 0 4px rgba(2, 10, 20, .95), 0 1px 12px rgba(2, 10, 20, .9), 0 0 28px rgba(2, 10, 20, .8); }
+/* Halo tambi\xE9n en lo que no es texto: las l\xEDneas de la L y los separadores \xAB|\xBB (bordes) llevan una sombra
+   del mismo tono; las etiquetas (MOTORES, EMPUJE\u2026), m\xE1s claras y opacas, porque sobre blanco se perd\xEDan. */
+.bd-halo .specs, .bd-halo .specs-v, .bd-halo .specs-h { filter: drop-shadow(0 0 2px rgba(2, 10, 20, .9)) drop-shadow(0 0 8px rgba(2, 10, 20, .6)); }
+.bd-halo .specs dt { opacity: 1; color: #d3e3ee; }
 .bd-veil .specs, .bd-veil .specs-v, .bd-veil .specs-h { background: rgba(3, 12, 22, .74); box-shadow: 0 0 30px 22px rgba(3, 12, 22, .74); border-radius: 18px; }
 .bd-veil .specs > div, .bd-veil .specs-v > div, .bd-veil .specs-h > div { text-shadow: 0 1px 6px rgba(2, 10, 20, .6); }
 .bd-glass .specs > div, .bd-glass .specs-v > div, .bd-glass .specs-h > div { background: rgba(4, 16, 28, .5); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); border-radius: 4px; padding-left: 12px; padding-right: 12px; }
