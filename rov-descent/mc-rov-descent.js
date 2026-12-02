@@ -4215,8 +4215,9 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
 /* Detalle bajo la cifra (splitSpec): \xAB\xD7 400 mm\xBB, \xAB1500 lm c/u\xBB. */
 .specs dd .sub { display: block; margin-top: 7px; font: 500 11.5px/1.2 var(--mc-cuerpo); font-style: normal; color: var(--mc-texto-suave); }
 .settled .specs-toggle { opacity: 1; }
-/* Valores largos (dimensiones, c\xE1mara): m\xE1s chicos para que la fila no se desborde. */
-.specs .long b { font-size: 15px; }
+/* Todas las cifras del mismo tama\xF1o (Paulo: las dimensiones se ve\xEDan m\xE1s chicas que las dem\xE1s). Antes los
+   valores largos (\xAB110 \xD7 82 \xD7 59\xBB) iban m\xE1s chicos para que la fila no se desbordara; la fila ya se parte en
+   dos l\xEDneas si no cabe. */
 
 /* Cajas de los datos (specs-style). Tarjetas: cada dato en su recuadro, como un tablero. L\xEDneas: cada
    dato bajo una l\xEDnea fina de acento, sin separadores verticales. */
@@ -4288,7 +4289,6 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
    - accent: cifras en el azul de acento y unidad blanca.
    - compact: todo m\xE1s chico, para dejarle espacio al ROV. */
 .tx-display .specs b { font-size: 30px; font-weight: 600; letter-spacing: -.5px; }
-.tx-display .specs .long b { font-size: 19px; }
 .tx-display .specs dt { opacity: .75; letter-spacing: 2.4px; }
 .tx-technical .specs dt { color: var(--mc-acento); letter-spacing: 1.6px; }
 .tx-technical .specs dt::after { content: ' /'; opacity: .6; }
@@ -4297,7 +4297,6 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
 .tx-accent .specs b { color: var(--mc-acento); }
 .tx-accent .specs dd span { color: var(--mc-texto); }
 .tx-compact .specs b { font-size: 18px; }
-.tx-compact .specs .long b { font-size: 13px; }
 .tx-compact .specs dt { margin-bottom: 5px; font-size: 8.5px; }
 .tx-compact .specs > div { padding-top: 9px; padding-bottom: 9px; }
 
