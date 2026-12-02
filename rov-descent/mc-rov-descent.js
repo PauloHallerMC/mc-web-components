@@ -4443,6 +4443,10 @@ h1, .copy h2 {
   letter-spacing: -0.02em;
   text-shadow: 0 3px 24px rgba(0, 8, 20, 0.5);
 }
+/* Alineaci\xF3n \xF3ptica: Montserrat ExtraBold deja ~0,055 em de aire a la izquierda de la primera letra (4 px a
+   72 px), y el t\xEDtulo se ve\xEDa corrido a la derecha del antet\xEDtulo y la bajada (Paulo). Solo en los textos de
+   cada ROV, alineados a la izquierda; la portada va centrada. */
+.copy-block:not(.copy-intro) :is(h1, h2) { margin-left: -0.055em; }
 .sub { font: 400 clamp(22px, 2.2vw, 36px)/1.2 var(--mc-titulo); color: #dcebf5; }
 /* Bajada que es una frase (como en el sitio de prueba: \xABControl total en 6 grados de libertad. Con ocho
    motores\u2026\xBB): p\xE1rrafo m\xE1s chico y angosto, en dos o tres l\xEDneas, para no ocupar media pantalla. */
