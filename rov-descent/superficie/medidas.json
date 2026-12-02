@@ -1,0 +1,35 @@
+{
+  "referencia": 60,
+  "x0": 36,
+  "y0": 20,
+  "ancho": 3768,
+  "alto": 2120,
+  "horizonte": 1253,
+  "filas_volcan": 1272,
+  "lago_desde": 1257,
+  "filas_lago": 440,
+  "cumbre": [
+    1922,
+    360
+  ],
+  "nubes": [
+    {
+      "archivo": "nube-1",
+      "caja": [
+        -20,
+        459,
+        1382,
+        418
+      ]
+    },
+    {
+      "archivo": "nube-2",
+      "caja": [
+        1834,
+        498,
+        662,
+        250
+      ]
+    }
+  ]
+}
