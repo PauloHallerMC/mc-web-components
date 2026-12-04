@@ -4276,6 +4276,10 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
 .cover-cinematic.dissolving .cover-title > h1 { filter: blur(calc(var(--dissolve, 0) * 4px)); }
 .cover-cinematic.dissolving .wl-title { filter: blur(calc(1.3px * var(--wlk, 1) + var(--dissolve, 0) * 4px)); }
 .cover-cinematic.dissolving :is(.sub, .cover-mouse) { filter: blur(calc(var(--dissolve, 0) * 4px)); translate: 0 calc(var(--dissolve, 0) * 14px); }
+/* Cada uno en su propia capa: as\xED el desenfoque lo aplica la tarjeta sobre la imagen ya pintada del texto. Sin
+   esto, cada paso de --dissolve volv\xEDa a pintar el t\xEDtulo entero mientras se baja (lag al hacer scroll con
+   gr\xE1ficos integrados, PC de Paulo, 2026-12-04). */
+.cover-cinematic .cover-title > h1, .cover-cinematic .wl-title, .cover-cinematic :is(.sub, .cover-mouse) { will-change: filter, translate; }
 .cover-cinematic .actions { justify-content: center; position: relative; z-index: 2; }
 .waterline {
   position: absolute; z-index: 1; left: 50%; top: var(--wl, 58%); width: 100vw; height: 140vh; margin-left: -50vw; pointer-events: none;
