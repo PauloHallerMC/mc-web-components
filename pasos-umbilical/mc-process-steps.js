@@ -1,0 +1,37 @@
+(()=>{var v=[["Conversamos tu desaf\xEDo","Profundidad, corriente y qu\xE9 necesitas ver o hacer bajo el agua."],["Dise\xF1amos la soluci\xF3n","Elegimos el ROV y lo configuramos con los sensores y herramientas de tu faena."],["Fabricamos y probamos","En nuestro taller de Puerto Montt, con pruebas en el agua antes de entregar."],["Entregamos y capacitamos","En terreno, con tu equipo, hasta que lo operen solos."],["Te acompa\xF1amos","Mantenci\xF3n, repuestos y servicio t\xE9cnico durante toda la vida del equipo."]];var y="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap";function x(){if(document.querySelector("link[data-mc-fonts-pasos]"))return;let n=document.createElement("link");n.rel="stylesheet",n.href=y,n.dataset.mcFontsPasos="",document.head.appendChild(n)}var b=n=>String(n).replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),E=`
+:host { display: block; position: relative; width: 100%;
+  --txt: #A9C6D8; --tit: #E8F1F7; --num: #A9C6D8; --fondo-nodo: #071521; --nodo: rgba(169, 198, 216, .35); --guia: rgba(169, 198, 216, .14);
+  /* Los colores del umbilical de la portada (cover-rov.js), sin la bruma del lago. */
+  --cable-sombra: #1F6E22; --cable: #47B23B; --cable-luz: #B4F094; --num-on: #B4F094;
+  font: 400 16px/1.6 Inter, system-ui, sans-serif; color: var(--txt); }
+:host([theme="light"]) { --txt: #496477; --tit: #081E30; --num: #496477; --fondo-nodo: #EDF4F8; --nodo: rgba(8, 30, 48, .25); --guia: rgba(8, 30, 48, .14); --num-on: #2E8A24; }
+.linea { position: relative; padding: 8px 0 40px; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.guia { stroke: var(--guia); stroke-width: 2; stroke-dasharray: 2 9; }
+.sombra { stroke: var(--cable-sombra); stroke-width: 9; }
+.cuerpo { stroke: var(--cable); stroke-width: 6; }
+.brillo { stroke: var(--cable-luz); stroke-width: 1.6; opacity: .6; transform: translate(-1px, -1.5px); }
+.paso { position: relative; display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; min-height: 230px; }
+.txt { grid-column: 1; grid-row: 1; text-align: right; max-width: 430px; justify-self: end; opacity: 0; transition: opacity .4s ease-out; }
+.paso:nth-of-type(even) .txt { grid-column: 3; text-align: left; justify-self: start; }
+h3 { margin: 6px 0 8px; font: 700 24px/1.1 Montserrat, sans-serif; letter-spacing: -.04em; color: var(--tit); }
+p { margin: 0; }
+.num { font: 600 12px/1.4 'Space Grotesk', sans-serif; letter-spacing: .16em; color: var(--num); transition: color .4s ease; }
+.nodo { grid-column: 2; grid-row: 1; justify-self: center; width: 26px; height: 26px; border-radius: 50%; position: relative; z-index: 1;
+  border: 2px solid var(--nodo); background: var(--fondo-nodo); transition: border-color .4s ease, box-shadow .4s ease; }
+.nodo::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--cable-luz); transform: scale(0); transition: transform .4s ease; }
+.paso.on .nodo { border-color: var(--cable); box-shadow: 0 0 0 6px rgba(71, 178, 59, .14), 0 0 24px rgba(180, 240, 148, .35); }
+.paso.on .nodo::after { transform: scale(1); }
+.paso.on .num { color: var(--num-on); }
+.paso.visto .txt { opacity: 1; }
+/* Celular: el cable baja por la izquierda y los pasos van a su derecha. */
+@media (max-width: 750px) {
+  .paso, .paso:nth-of-type(even) { grid-template-columns: 44px 1fr; min-height: 0; padding: 0 0 56px; align-items: start; }
+  .txt, .paso:nth-of-type(even) .txt { grid-column: 2; text-align: left; justify-self: start; }
+  .nodo { grid-column: 1; margin-top: 2px; }
+  h3 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .txt, .nodo, .nodo::after, .num { transition: none; }
+}`,u=class extends HTMLElement{static get observedAttributes(){let e=["theme"];for(let t=1;t<=6;t++)e.push(`step-${t}-title`,`step-${t}-text`);return e}connectedCallback(){this.root||(x(),this.root=this.attachShadow({mode:"open"}),this.still=matchMedia("(prefers-reduced-motion: reduce)").matches,this.onScroll=()=>this.request(),this.onResize=()=>this.layout()),this.render(),addEventListener("scroll",this.onScroll,{passive:!0}),addEventListener("resize",this.onResize),this.ro=new ResizeObserver(()=>this.layout()),this.ro.observe(this),this.io=new IntersectionObserver(([e])=>{this.visible=e.isIntersecting,this.visible&&this.request()}),this.io.observe(this),document.fonts?.ready.then(()=>this.layout())}disconnectedCallback(){removeEventListener("scroll",this.onScroll),removeEventListener("resize",this.onResize),this.ro?.disconnect(),this.io?.disconnect(),this.raf&&cancelAnimationFrame(this.raf),this.raf=0}attributeChangedCallback(){this.root&&this.render()}steps(){if(!this.getAttribute("step-1-title"))return v;let e=[];for(let t=1;t<=6;t++){let o=this.getAttribute(`step-${t}-title`);o&&e.push([o,this.getAttribute(`step-${t}-text`)||""])}return e}render(){let e=this.steps().map(([t,o],i)=>`<div class="paso"><span class="nodo" aria-hidden="true"></span><div class="txt"><span class="num">${String(i+1).padStart(2,"0")}</span><h3>${b(t)}</h3>${o?`<p>${b(o)}</p>`:""}</div></div>`).join("");this.root.innerHTML=`<style>${E}</style><div class="linea" role="list"><svg aria-hidden="true"><path class="guia"/><path class="sombra"/><path class="cuerpo"/><path class="brillo"/></svg>${e}</div>`,this.root.querySelectorAll(".paso").forEach(t=>t.setAttribute("role","listitem")),this.linea=this.root.querySelector(".linea"),this.svg=this.root.querySelector("svg"),this.paths=[...this.root.querySelectorAll("path")],this.cable=this.paths.slice(1),this.pasos=[...this.root.querySelectorAll(".paso")],this.layout()}layout(){if(!this.linea||!this.pasos.length)return;let e=this.linea.getBoundingClientRect();if(!e.width)return;let t=this.pasos.map(s=>{let a=s.querySelector(".nodo").getBoundingClientRect();return[a.left+a.width/2-e.left,a.top+a.height/2-e.top]}),o=t[t.length-1],i=[[t[0][0],-60],...t,[o[0],o[1]+120]],r=Math.min(70,e.width*.08),m=`M${i[0][0]} ${i[0][1]}`;for(let s=1;s<i.length;s++){let[a,l]=i[s-1],[h,c]=i[s],d=c-l,p=s%2?1:-1;m+=` C${a+r*p} ${l+d*.35}, ${h-r*p} ${c-d*.35}, ${h} ${c}`}this.svg.setAttribute("viewBox",`0 0 ${e.width} ${e.height}`),this.paths.forEach(s=>s.setAttribute("d",m));let g=this.cable[0];this.length=g.getTotalLength(),this.samples=[];for(let s=0;s<=this.length;s+=4){let a=g.getPointAtLength(s);this.samples.push([s,a.x,a.y])}this.marks=t.map(([s,a])=>{let l=0,h=1/0;for(let[c,d,p]of this.samples){let f=(d-s)**2+(p-a)**2;f<h&&(h=f,l=c)}return l}),this.cable.forEach(s=>{s.style.strokeDasharray=`${this.length} ${this.length}`}),this.update()}request(){this.raf||!this.visible||(this.raf=requestAnimationFrame(()=>{this.raf=0,this.update()}))}update(){if(!this.samples?.length)return;let e=this.length;if(!this.still){let t=innerHeight*.6-this.linea.getBoundingClientRect().top,o=0,i=this.samples.length-1;if(this.samples[0][2]>t)e=0;else{for(;o<i;){let r=o+i+1>>1;this.samples[r][2]<=t?o=r:i=r-1}e=this.samples[o][0]}}this.cable.forEach(t=>{t.style.strokeDashoffset=`${this.length-e}`}),this.pasos.forEach((t,o)=>{let i=e>=this.marks[o]-2;t.classList.toggle("on",i),i&&t.classList.add("visto")})}};customElements.get("mc-process-steps")||customElements.define("mc-process-steps",u);})();
