@@ -4483,6 +4483,16 @@ roughnessFactor = clamp(roughnessFactor + (foamPeel - 0.5) * 0.1 + (foamFine - 0
 .rov-left.sp-l .specs-v { left: auto; right: calc(100% - var(--r-left) + var(--rov-gap)); padding: 0 22px 18px 0; border-left: 0; border-right: 1px solid rgba(169, 198, 216, .38); }
 .rov-left.sp-l .specs-h { right: auto; left: calc(var(--r-left) - var(--rov-gap)); justify-content: flex-start; padding: 18px 0 0 22px; }
 .rov-left.sp-l .specs-h::after { right: auto; left: -3px; }
+/* Hasta 1535 px la fila de la L va m\xE1s junta (16 px entre datos en vez de 22). Con Velocidad en la fila (Paulo,
+   2026-12-10: Peso pas\xF3 a la columna) se part\xEDa en 2 o 3 l\xEDneas entre 1280 y 1440; as\xED se parte menos que antes
+   del cambio (medido con los 7 ROV a 1280, 1366 y 1440). Desde 1536 caben todas con 22. En tablet, la fila que
+   abre \xAB+ M\xE1s datos\xBB queda con la separaci\xF3n de la de arriba (16); el celular tiene la suya (12, m\xE1s abajo).
+   Solo en strip y hud, las cajas que usan el relleno de 22: cards y lines traen el suyo (m\xE1s arriba) y las
+   dem\xE1s lo ponen m\xE1s abajo. :where() no suma especificidad, as\xED la regla del celular sigue ganando. */
+@media (max-width: 1535px) {
+  :where(.box-strip, .box-hud).sp-l .specs-h > div { padding: 0 16px; }
+  :where(.box-strip, .box-hud).sp-l .specs-h > div:first-child { padding-left: 0; }
+}
 /* Panel (specs-style panel): cada grupo de datos en un panel azul noche de esquinas redondeadas, y cada
    dato abierto arriba y a la izquierda por una l\xEDnea de acento (\u250C): cifra grande, unidad en acento y
    detalle debajo. En la L los paneles reemplazan la l\xEDnea. */
