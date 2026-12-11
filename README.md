@@ -16,6 +16,7 @@ se publica aquí una versión nueva, con su etiqueta `vX.Y.Z`.
 | `rov-descent/patagonia-mk2.glb` | Modelo 3D del Patagonia MK2, optimizado para la web |
 | `rov-descent/fondo-oceano.webp` | Fondo submarino de la hero |
 | `rov-descent/superficie/` | Escena de la portada (atributo `surface-media`): el volcán Osorno sobre el lago, en capas a la resolución nativa del video (3768 px): `volcan.webp` (sin nubes), `nube-1.webp` y `nube-2.webp` (con transparencia), la sombra del cúmulo en `sombra-1.webp` y `sombra-1-neblina.webp` (viajan con su nube) recortada por la silueta del monte (`monte.webp`), y el lago en `lago-av1.mp4` (AV1), `lago-hevc.mp4` (HEVC) y `lago.mp4` (H.264) con su imagen `lago.webp` (`-m`: a la mitad, para ahorrar datos); medidas en `medidas.json` |
+| `terreno/` | Sección Terreno de Inicio: clips de las tarjetas (`terreno-puertos.mp4`, `terreno-mineria.mp4`; 1920 × 1080, sin audio, cortados del video de MC) y el ícono `play-circulo.svg` del botón «Ver en acción». Se importan al Media Manager de Wix desde aquí |
 
 ## Direcciones
 
