@@ -20,6 +20,7 @@ se publica aquí una versión nueva, con su etiqueta `vX.Y.Z`.
 | `cifras/cifras-rov-mk2.webp`, `cifras-rov-mk2-v2.webp` | Render del Patagonia MK2 de la tarjeta «+100 ROV», con el borde izquierdo difuminado (v2: la sombra también se desvanece abajo y a la derecha). Se importa al Media Manager de Wix desde aquí |
 | `terreno/` | Sección Terreno de Inicio: clips de las tarjetas (`terreno-salmonicultura.mp4`, `terreno-puertos.mp4`, `terreno-mineria.mp4`; 1920 × 1080, sin audio, cortados del video de MC) y el ícono `play-circulo.svg` del botón «Ver en acción». Se importan al Media Manager de Wix desde aquí |
 | `clientes/mc-clientes.js` | Sección Clientes y testimonios de Inicio: elemento `<mc-clientes>` (citas y clientes en tarjetas de vidrio, carrusel y fila de logos; la forma depende de cuántos hay). Los datos se los entrega el código de Velo de Inicio desde el CMS |
+| `clientes/clientes-fondo.jpg` | Fondo de la sección: foto del dron (dji5) con la saturación al 50 % y el velo Celeste al 27 %. Se importa al Media Manager de Wix desde aquí |
 | `clientes-ejemplo/` | Marcas de ejemplo, sin marcas reales: `marca-ejemplo-1.png` a `-4.png` (símbolos de la maqueta v21, para la demo y los datos de ejemplo del CMS) y `cliente-01.png` a `-08.png` (logos de texto de la primera versión, con cintas). Se borran del CMS antes de publicar el sitio |
 
 ## Direcciones
